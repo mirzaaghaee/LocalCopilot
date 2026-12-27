@@ -1,6 +1,6 @@
 # Vision and scope
 
-Learn Codex-led delivery and end-to-end AI engineering by building a local Java and Spring assistant. The first demo ends when a developer can select synthetic Java in IntelliJ, stream a correct explanation from the dedicated GPU, cancel and recover from an interruption.
+Learn Codex-led delivery and end-to-end AI engineering by building a local Java and Spring assistant. The first demo ends when a developer can select synthetic Java in IntelliJ, stream a correct explanation through the protected Spring Boot proxy from the private model server, cancel and recover from an interruption.
 
 After the demo, expand technical chat and explanations with JUnit/Mockito test generation, bug detection, refactoring and class or component generation. Preview related context and require explicit diff acceptance before edits. Exclude autonomous merges, unrestricted indexing, unlicensed ingestion and external inference.
 

@@ -1,10 +1,10 @@
-# Working agreement
+# One task per session step
 
-The user owns priorities. Codex owns implementation, debugging, testing and concise handovers. Read [status](docs/current-status.md), [next actions](docs/next-actions.md), [backlog](docs/backlog.md) and [security](SECURITY.md). Preserve unrelated edits.
+Read [status](docs/current-status.md), [next actions](docs/next-actions.md), [backlog](docs/backlog.md) and [security](SECURITY.md). Preserve unrelated edits.
 
-- Execute approved work immediately in small testable slices. Resolve reversible details independently. Skip extended product planning and up-front design reviews.
-- For consequential scope, stack, privacy or cost changes, briefly explain the trade-off, recommend a choice and get approval. Record the decision and proceed.
-- Exercise the actual entry point with synthetic success and failure cases. Rerun relevant regressions. Label mocks and unverified hardware. Keep edits reviewable and require explicit approval for plugin-generated diffs.
-- Check staged content for private data. Report task ID, files, commands, observed results, failed gates and next action. Keep status and next actions current.
+1. Name one task, its objective, prerequisites and measurable acceptance criteria. Explain the underlying idea and why it matters in 2–5 minutes.
+2. For Linux GPU or desktop IDE work, give the owner exact environment-appropriate commands or UI steps, expected output and a short list of safe evidence to return. Wait for results. Never guess an install command or ask for full logs.
+3. For code, Codex implements the change, exercises the real entry point and tests failure paths and regressions. Show the diff, changed files, test commands, results and any gaps. Identify simulations explicitly. The owner reviews and accepts or requests fixes.
+4. Verify evidence, fix issues within scope and update Git with the task ID, status and next action. Use Awaiting evidence or Awaiting review until checks pass and the owner explicitly accepts. Only then mark Done. Stop before the next task.
 
-The direct model API is for one authorized developer with synthetic inputs only. Require the validated gateway for every pilot user. Never bring private material into cloud coding sessions.
+Execute approved work promptly. Resolve reversible details independently. Discuss only consequential changes to architecture, scope, cost or privacy. Give a short recommendation and obtain approval before switching approaches. Never use private code in cloud sessions.

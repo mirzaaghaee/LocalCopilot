@@ -1,20 +1,14 @@
 # AI lab protocol
 
-## Stage 1 smoke tests
+## Host and private API
 
-Use one active request with llama.cpp and the starting model below. Stream a synthetic Java explanation locally and repeat from the authorized workstation. For example, ask what Optional.of("ready").orElse("fallback") returns and why. Expect "ready" because the value is present. Ask for a JUnit assertion and check its expected value.
+Target Linux on a dedicated RTX 3090 with 24 GB VRAM and 128 GB system RAM. Verify actual resources. Prefer Qwen3-Coder-30B-A3B-Instruct in a compatible 4-bit format on vLLM. No checkpoint or runtime has been validated. Before downloading, verify the publisher, revision, license, checksum source, quantization scheme, model support, Ampere kernels and driver compatibility against the exact runtime release. Budget weights, workspace and KV cache. Assume neither BF16 nor FP8 support. Start at one generation and 4096 total tokens. Only consider llama.cpp with Q4 GGUF after documented fit or performance problems and owner approval.
 
-Record cold and warm time to first token, completion time, tokens/s when available and peak VRAM. Verify cancellation releases the slot, retry succeeds and the API is unreachable outside the approved path. Stop on exposure or memory failure. Reuse the sample for the IntelliJ demo.
+Run API-01 and API-02 on GPU-host loopback. Ask what Optional.of("ready").orElse("fallback") returns and why. Expect "ready" because the value is present. Check a JUnit assertion against the result. Record cold and warm first-token and completion times, peak VRAM and tokens/s when available. Verify streaming, malformed request rejection and recovery. Repeat through the authenticated proxy at PX-04 and the plugin at IDE-03. Never forward the inference port.
 
-## Stage 3 comparison matrix
+## PERF-01 after foundation
 
-The following full suite is deferred until after the plugin demo.
-
-Target Linux on a dedicated RTX 3090 with 24 GB VRAM and 128 GB system RAM. Verify free memory before each benchmark.
-
-- Start with Qwen3-Coder-30B-A3B-Instruct, 4-bit GGUF, estimated file size 18.6 GB. Measure runtime allocations separately.
-- Evaluate Qwen3.8-27B for quality and Qwen2.5-Coder-14B for throughput. Verify exact model identifiers, instruction variants, rights and availability before testing. Record unavailable candidates and seek approval before substitutions.
-- Compare llama.cpp and vLLM using verified compatible 4-bit builds per engine. Pin model revision, artifact checksum, quantization, engine version, offload and KV cache settings. Test quantized KV where supported. Label differing formats as configuration comparisons. Only attribute differences to engines when artifacts and settings match.
+Evaluate Qwen3.8-27B for quality and Qwen2.5-Coder-14B for throughput only after verifying exact identities, rights and compatible artifacts. Record skipped configurations. Pin model revisions, checksums, engine versions, offload and KV settings. Test quantized KV where supported. If a fallback comparison is approved, label different 4-bit artifacts as different configurations and avoid attributing differences to the engine alone.
 
 ## Thirty synthetic cases
 

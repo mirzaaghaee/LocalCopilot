@@ -1,17 +1,35 @@
-# Backlog and acceptance gates
+# Executable backlog
 
-All tasks pending. Use synthetic data through stage 3. Keep the stage 2 demo as a regression test.
+All tasks pending. Each row gives the task, prerequisite, responsible party, output and acceptance test. **C** means Codex writes and tests the change or prepares the analysis. **O** means the owner runs exact instructions on the actual host or desktop and returns sanitized evidence. **C+O** combines both. Every row requires owner acceptance under the [working agreement](../AGENTS.md).
 
-| ID | Deliverable | Evidence required |
-| --- | --- | --- |
-| LAB-01 | Install local model | Check host and artifact rights, verify checksum, record runtime configuration and stream one local answer |
-| LAB-02 | Restricted API | Run [smoke tests](ai-lab-evaluation.md) from the authorized workstation, verify access boundaries and record latency |
-| IDE-01 | New IntelliJ plugin | Build and install in a sandbox IDE. Chat and previewed selection reach the restricted API and stream back |
-| IDE-02 | End-to-end demo | Explain synthetic Java correctly, cancel mid-stream, handle disconnect and retry without editing files |
-| APP-01 | Prompts and actions | Test system prompt, context limits, untrusted instructions and each [action](vision-and-scope.md). Rejected or stale diffs leave files intact, accepted changes pass fixture tests |
-| GW-01 | Gateway and accounts | Move plugin to Spring Boot. Validate AD allowlist, JWT rejection, revocation, TLS and user isolation. Block direct model access and external fallback |
-| GW-02 | Controls and dashboard | Test quotas, working hours, duplicate denial, bounded fair queue, cancellation recovery, admin permissions and content-free usage metrics |
-| RAG-01 | Authorized retrieval | Check licenses, version updates and citations. Denied or revoked sources reveal no text or titles |
-| LAB-03 | Regression and load | Run the [full protocol](ai-lab-evaluation.md) and gateway regressions. Record safe limits, quality and latency against agreed thresholds or stop |
-| OPS-01 | Release readiness | Require stage 3 passes, policy approval, redaction checks, tested rollback and a named incident owner before private distribution |
-| OPS-02 | Staged trials | Collect sanitized feedback on authorized projects. Review quality, errors, latency, memory and policy before each increase. Roll back on failure |
+## Foundation
+
+| ID | After | Who | Output | Pass when |
+| --- | --- | --- | --- | --- |
+| LAB-01 | — | O | [Read-only inventory](first-session.md) | OS, architecture, GPU, free VRAM, driver, CUDA capability, RAM and disk recorded. Optional tools identified or marked absent |
+| LAB-02 | LAB-01 | C | Pinned candidate and runtime plan | Verify checkpoint identity, rights, checksum source, 4-bit format, Ampere kernel support, driver compatibility and memory budget. Stop on unknown compatibility |
+| LAB-03 | LAB-02 | O | Installed vLLM and weights | Runtime version and artifact checksum match the approved plan |
+| LAB-04 | LAB-03 | O | Private model process | Loopback-only listener, successful health check and measured free VRAM at one active slot |
+| API-01 | LAB-04 | O | Local generation sample | [Java smoke test](ai-lab-evaluation.md) passes and latency is recorded |
+| API-02 | API-01 | O | Streaming and failure trace | Multiple chunks and completion observed. Invalid input fails cleanly and a valid retry works |
+| PX-01 | API-02 | C | Spring Boot contract and fake adapter | HTTP test accepts valid chat, rejects malformed input and exposes no provider fields |
+| PX-02 | PX-01 | C | vLLM adapter | Stream reaches client before completion. Disconnect cancels upstream. Timeout and outage produce distinct safe errors |
+| PX-03 | PX-02 | C | Restricted proxy | Missing or invalid credential denied, valid request works and synthetic canaries absent from logs |
+| PX-04 | PX-03 | O | Workstation connection | Only proxy forwarded over SSH. Authenticated Java stream succeeds, unauthorized request fails and inference stays host-only |
+| IDE-01 | PX-04 | C+O | New plugin and chat | Sandbox IDE loads plugin and streams text through proxy only |
+| IDE-02 | IDE-01 | C+O | Selection and controls | Preview matches selection, cancel frees upstream, outage shows safe retry and editor stays unchanged |
+| IDE-03 | IDE-02 | O | Foundation demonstration | Repeat the Java sample in IntelliJ, verify correct explanation, cancel a second stream and retry successfully |
+
+## After foundation
+
+| ID | After | Who | Output | Pass when |
+| --- | --- | --- | --- | --- |
+| APP-01 | IDE-03 | C | System prompt and context limits | Untrusted instructions and oversize input pass negative tests |
+| APP-02 | APP-01 | C+O | One [action](vision-and-scope.md) per iteration | Repeat for tests, bug finding, refactoring and component creation. Reject stale edits, require diff approval and run fixture tests |
+| GW-01 | APP-02 | C+O | AD-backed SSO and allowlisted accounts | Invalid JWTs, unlisted and revoked accounts denied. Verify TLS and session isolation |
+| GW-02 | GW-01 | C | Admission controls | Hours, quotas, duplicate denial, fair bounded queue and slot recovery tested |
+| RAG-01 | GW-02 | C | Retrieval with provenance | Synthetic permissions tests prove citations and exclude unauthorized or revoked sources |
+| OBS-01 | RAG-01 | C | Restricted dashboard | Token totals match fixtures, latency and failures visible, no raw content or non-admin access |
+| PERF-01 | OBS-01 | C+O | [Load and quality report](ai-lab-evaluation.md) | Agree thresholds first. Record safe cap and regression results or declare no-go |
+| OPS-01 | PERF-01 | C+O | Release review | Require performance pass, policy clearance, tested isolation, log redaction, rollback and removal of demo access |
+| OPS-02 | OPS-01 | O | Approved private build and trial | Authorized testers report sanitized findings. Review quality, latency, privacy and errors before expansion. Roll back on failure |

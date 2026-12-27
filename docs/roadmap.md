@@ -1,10 +1,11 @@
 # Roadmap
 
-| Stage | Work | Exit gate |
+| Step | Outcome | Gate |
 | --- | --- | --- |
-| 1. Local API | Run Qwen3-Coder with llama.cpp on the dedicated GPU | One authorized workstation streams a correct synthetic Java answer, latency recorded and unauthorized access denied |
-| 2. IntelliJ demo | Build a minimal plugin from scratch | Chat and selection work end to end, including cancellation and failure recovery |
-| 3. Hardening | Add capabilities in tested increments, secure the gateway and measure performance | Privacy, regression, quality and load checks pass through the gateway |
-| 4. Pilot | Publish an approved private build and invite eligible colleagues | Authorized project trials meet policy, quality and measured capacity gates before expansion |
+| 1. GPU host | Verify Linux, choose a compatible 4-bit checkpoint and start vLLM | Local-only service responds within measured VRAM |
+| 2. Private API | Exercise generation on the GPU host | Correct Java answer, streaming and controlled failure |
+| 3. Java proxy | Add a small Spring Boot adapter | Only the protected proxy is reachable from the test workstation. Stream, cancel, timeout and error tests pass |
+| 4. IntelliJ | Build a new plugin for chat and selected code | Owner accepts the synthetic [foundation demo](vision-and-scope.md) through the proxy |
+| 5. Harden and pilot | Extend the proxy into a gateway, add features and evaluate shared use | Pass [release gates](backlog.md) before any colleague trial |
 
-Use the [backlog](backlog.md) for checks. The first demo needs no full benchmark campaign. Apply the [experiment time limit](vision-and-scope.md) at every stage.
+Stop at the first approved pilot review or 32 engineering days, whichever comes first. Record unresolved risks at the limit. No automatic rollout.

@@ -1,17 +1,15 @@
-# Architecture by stage
+# Foundation architecture
 
-## Developer demo
+IntelliJ → authenticated SSH tunnel → Spring Boot proxy → vLLM. Both services bind to loopback on the dedicated Linux GPU host. Only the proxy gets a workstation-local forward. Use a separate developer credential over the tunnel and keep it outside source and logs. Synthetic data only.
 
-Run llama.cpp on the dedicated Linux GPU with Qwen3-Coder-30B-A3B-Instruct Q4 GGUF. Start with one generation at 4096 total tokens. Keep the API on loopback behind an authenticated SSH tunnel from one authorized workstation. An encrypted, authenticated private network limited to that workstation is also acceptable. Never publish the model endpoint.
+The plugin previews selected Java or sends text chat. It knows one proxy endpoint. The Java boundary accepts a message and optional selection and emits text deltas, completion or a safe error. A server-side adapter owns the model identifier, provider payloads and stream decoding. No arbitrary upstream URLs. Propagate disconnect and cancellation, bound connect and response time, distinguish timeout from unavailable, and never return raw upstream errors. No body logging or external fallback.
 
-The new IntelliJ plugin sends text or a previewed synthetic selection, streams the response, propagates cancellation and shows recoverable errors. Keep the endpoint configurable so the same client can switch to the gateway.
+Prefer vLLM with verified 4-bit Qwen3-Coder-30B-A3B-Instruct on RTX 3090. Start with one generation and 4096 total tokens including output. Measure real allocations. See the [lab protocol](ai-lab-evaluation.md) before choosing a build.
 
-## Shared service
+## After the foundation
 
-Before any colleague access, disable the direct test path. Allow only the gateway to contact inference. Add system prompt controls, context limits and regression tests as capabilities grow.
+Extend the proxy into the sole shared gateway. Retire demo credentials and tunnels. Before shared access, validate encrypted transport, AD-backed SSO or Keycloak/AD federation, JWT signature, issuer, audience and expiry, allowlists, isolation and revocation. Enforce hours, quotas, one queued or active request per user and a fair bounded queue with expiry.
 
-1. The new IntelliJ plugin previews the selection and explicitly included related code. Send minimal context over TLS to a Spring Boot AI gateway. Stream answers and citations back. Reject stale edits and require review before applying a diff.
-2. Use AD-backed SSO or Keycloak with AD federation. Require an allowlisted account. Validate JWT signature, issuer, audience and expiry, then enforce roles, working hours and quotas. Keep one queued or active request per user. Use a bounded FIFO queue across eligible users with expiry and explicit retry guidance on saturation.
-3. For authorized retrieval, embed on CPU with Qwen3-Embedding-0.6B. Combine PostgreSQL full-text and pgvector ranks. Apply document ACLs to both searches before ranking, recheck before prompt assembly and cite versioned source sections. Exclude missing permissions and stale versions. Treat passages as untrusted data. Remove revoked content from indexes and caches.
-4. Call a private local inference server. Start with a 4K total budget including instructions, context and output. Reserve answer space first and trim optional context visibly. Plan four active slots subject to [lab evidence](ai-lab-evaluation.md). Propagate cancel, disconnect and timeout to the worker and release slots exactly once.
-5. A restricted admin dashboard shows queue depth, wait, first-token latency, throughput, token usage, errors, cancellations, GPU memory and aggregate quality feedback. Keep raw prompts, outputs and source out of telemetry. No external fallback.
+Use CPU Qwen3-Embedding-0.6B with PostgreSQL full-text search and pgvector. Ingest only licensed, authorized sources. Filter both search paths by ACL before ranking, recheck permissions before assembly, cite versioned sections and purge revoked material. Treat retrieved text as untrusted.
+
+Restrict monitoring to admins. Track token usage, queue delay, first-token latency, throughput, GPU memory, errors, cancellations and aggregate quality without prompt content.

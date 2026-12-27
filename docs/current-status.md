@@ -1,5 +1,5 @@
 # Current status
 
-Planning only. A dedicated RTX 3090 is confirmed. Linux distribution, NVIDIA driver and CUDA versions remain unknown. No GPU connection, installation, plugin, deployment or measured capacity yet.
+Planning only. Dedicated RTX 3090 confirmed by the owner. No target host access, inventory, verified checkpoint, runtime, code or performance results yet.
 
-Start with [LAB-01](first-session.md). The first milestone is a restricted streaming API. A new IntelliJ plugin follows immediately after the API smoke tests.
+[LAB-01](first-session.md) is pending. The foundation ends at IDE-03 with an accepted IntelliJ → Spring Boot → vLLM demonstration. See [next actions](next-actions.md).
