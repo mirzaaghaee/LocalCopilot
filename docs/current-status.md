@@ -1,5 +1,5 @@
 # Current status
 
-Foundation only. Scope, architecture, task gates, evaluation protocol and Codex handover are documented. No production code, runnable benchmark suite, validated model artifacts, hardware access, measurements or deployment. The dedicated RTX 3090 is confirmed. Linux distribution, driver and CUDA versions remain unknown. M4 will build a new IntelliJ plugin from scratch.
+Planning only. A dedicated RTX 3090 is confirmed. Linux distribution, NVIDIA driver and CUDA versions remain unknown. No GPU connection, installation, plugin, deployment or measured capacity yet.
 
-Next task is LAB-01. See [next actions](next-actions.md). Update this file with verified outcomes and remaining blockers after each slice.
+Start with [LAB-01](first-session.md). The first milestone is a restricted streaming API. A new IntelliJ plugin follows immediately after the API smoke tests.

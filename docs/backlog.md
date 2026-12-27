@@ -1,17 +1,17 @@
 # Backlog and acceptance gates
 
-All tasks pending. Each milestone requires evidence for every row in its group.
+All tasks pending. Use synthetic data through stage 3. Keep the stage 2 demo as a regression test.
 
-| ID | Deliverable | Acceptance evidence |
+| ID | Deliverable | Evidence required |
 | --- | --- | --- |
-| LAB-01 | Host and artifact inventory | Sanitized Linux, GPU, driver, CUDA, available memory and dedicated GPU baseline plus license and compatibility matrix |
-| LAB-02 | Synthetic benchmark suite | 30 unique tasks with reproducible oracles and a runner that distinguishes a known pass from a known failure |
-| LAB-03 | Runtime comparison | [Protocol](ai-lab-evaluation.md) results, skipped cells with reasons, selected configuration and tested cap or no-go |
-| GW-01 | Secured streaming endpoint | Valid token streams locally, invalid token denied, offline server fails closed |
-| GW-02 | Admission and dashboard | Burst tests show bounded fair wait, duplicate denial, quota and hours enforcement, slot recovery on cancel and redacted admin-only metrics |
-| RAG-01 | Rights-aware ingestion | Unauthorized source rejected, version replacement and revocation remove stale hits |
-| RAG-02 | Hybrid search | Allowed query cites expected section, denied and revoked queries reveal no snippets or titles |
-| IDE-01 | New IntelliJ plugin and context | Build from scratch and install in a sandbox IDE. Verify selection preview, related-file opt-in and cancellation |
-| IDE-02 | Six actions | Demonstrate each action, rejected diff leaves tree intact, accepted diff passes fixture tests, stale diff blocked |
-| OPS-01 | Readiness | Exercise restore, rollback, outage and privacy checks, assign incident owner |
-| OPS-02 | Pilot | Review 10 then 30 then 150 users, require owner sign-off, stable agreed latency and quality, zero OOM and no access leaks at each stage. Pause and revert to previous cohort on failure |
+| LAB-01 | Install local model | Check host and artifact rights, verify checksum, record runtime configuration and stream one local answer |
+| LAB-02 | Restricted API | Run [smoke tests](ai-lab-evaluation.md) from the authorized workstation, verify access boundaries and record latency |
+| IDE-01 | New IntelliJ plugin | Build and install in a sandbox IDE. Chat and previewed selection reach the restricted API and stream back |
+| IDE-02 | End-to-end demo | Explain synthetic Java correctly, cancel mid-stream, handle disconnect and retry without editing files |
+| APP-01 | Prompts and actions | Test system prompt, context limits, untrusted instructions and each [action](vision-and-scope.md). Rejected or stale diffs leave files intact, accepted changes pass fixture tests |
+| GW-01 | Gateway and accounts | Move plugin to Spring Boot. Validate AD allowlist, JWT rejection, revocation, TLS and user isolation. Block direct model access and external fallback |
+| GW-02 | Controls and dashboard | Test quotas, working hours, duplicate denial, bounded fair queue, cancellation recovery, admin permissions and content-free usage metrics |
+| RAG-01 | Authorized retrieval | Check licenses, version updates and citations. Denied or revoked sources reveal no text or titles |
+| LAB-03 | Regression and load | Run the [full protocol](ai-lab-evaluation.md) and gateway regressions. Record safe limits, quality and latency against agreed thresholds or stop |
+| OPS-01 | Release readiness | Require stage 3 passes, policy approval, redaction checks, tested rollback and a named incident owner before private distribution |
+| OPS-02 | Staged trials | Collect sanitized feedback on authorized projects. Review quality, errors, latency, memory and policy before each increase. Roll back on failure |

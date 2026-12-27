@@ -1,7 +1,7 @@
 # Next actions
 
-1. For LAB-01 obtain only the Linux distribution and version, NVIDIA driver version and CUDA versions. The RTX 3090 is dedicated. Keep identifiers and credentials out of chat.
-2. Verify artifact identities, licenses and supported formats. Record unknowns. Hardware results require authorized access to the target host.
-3. After LAB-01, build LAB-02 with synthetic fixtures and validate its runner before LAB-03.
+1. LAB-01 — establish authorized GPU access, check the [host baseline](first-session.md), verify the model artifact and run one local generation.
+2. LAB-02 — test streaming from one authorized workstation over the restricted connection. Check denial and latency.
+3. IDE-01 and IDE-02 — build the plugin and demonstrate the same synthetic Java sample inside IntelliJ.
 
-Later, confirm the general SSO protocol before GW-01. IDE-01 starts with a new IntelliJ plugin built from scratch. Never attach private source or identity configuration here.
+Defer broader comparisons, account integration and retrieval until the demo works. Keep private data and colleague access out of the demo.

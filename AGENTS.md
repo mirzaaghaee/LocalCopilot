@@ -1,10 +1,10 @@
 # Working agreement
 
-The user owns product priorities and accepts tradeoffs. Codex owns implementation, tests, debugging and documentation. Read [status](docs/current-status.md), [next actions](docs/next-actions.md), [backlog](docs/backlog.md) and [security](SECURITY.md) before editing.
+The user owns priorities. Codex owns implementation, debugging, testing and concise handovers. Read [status](docs/current-status.md), [next actions](docs/next-actions.md), [backlog](docs/backlog.md) and [security](SECURITY.md). Preserve unrelated edits.
 
-1. Check the working tree and preserve unrelated edits. Pick one authorized task ID and state its observable acceptance gate.
-2. Deliver the smallest end-to-end slice. Resolve reversible issues independently. Ask before changing scope, stack, privacy boundaries or cost. Record approved changes in the decision log.
-3. Exercise the real entry point with synthetic success and failure cases. Run regression tests. Label simulations and untested hardware explicitly.
-4. Review staged files for sensitive content. Update status and next actions. Report changed files, commands, observed outcomes, failed gates and the next task. Never mark a gate passed from a plan or mock alone.
+- Execute approved work immediately in small testable slices. Resolve reversible details independently. Skip extended product planning and up-front design reviews.
+- For consequential scope, stack, privacy or cost changes, briefly explain the trade-off, recommend a choice and get approval. Record the decision and proceed.
+- Exercise the actual entry point with synthetic success and failure cases. Rerun relevant regressions. Label mocks and unverified hardware. Keep edits reviewable and require explicit approval for plugin-generated diffs.
+- Check staged content for private data. Report task ID, files, commands, observed results, failed gates and next action. Keep status and next actions current.
 
-Keep public work synthetic. Never retrieve private material for a cloud coding session.
+The direct model API is for one authorized developer with synthetic inputs only. Require the validated gateway for every pilot user. Never bring private material into cloud coding sessions.

@@ -1,13 +1,10 @@
-# Provisional roadmap
+# Roadmap
 
-| Stage | Engineering days | Exit evidence |
-| --- | ---: | --- |
-| M1 AI lab | 3–5 | Reproducible comparison and safe operating limit or explicit no-go |
-| M2 Gateway | 5–7 | Authenticated local stream, fair admission and cancellation tests |
-| M3 Retrieval | 4–6 | Authorized citations and negative access tests |
-| M4 IntelliJ | 5–7 | Plugin built from scratch and six actions exercised in a sandbox IDE |
-| M5 Pilot and readiness (conditional) | 5–7 | Recovery drill and staged rollout reviews |
+| Stage | Work | Exit gate |
+| --- | --- | --- |
+| 1. Local API | Run Qwen3-Coder with llama.cpp on the dedicated GPU | One authorized workstation streams a correct synthetic Java answer, latency recorded and unauthorized access denied |
+| 2. IntelliJ demo | Build a minimal plugin from scratch | Chat and selection work end to end, including cancellation and failure recovery |
+| 3. Hardening | Add capabilities in tested increments, secure the gateway and measure performance | Privacy, regression, quality and load checks pass through the gateway |
+| 4. Pilot | Publish an approved private build and invite eligible colleagues | Authorized project trials meet policy, quality and measured capacity gates before expansion |
 
-Total estimate 22–32 engineering days, excluding access delays and observation windows. Follow the [task gates](backlog.md). A no-go pauses dependent rollout until remediation and retest.
-
-Apply the [experiment completion gate](vision-and-scope.md) before starting a pilot.
+Use the [backlog](backlog.md) for checks. The first demo needs no full benchmark campaign. Apply the [experiment time limit](vision-and-scope.md) at every stage.

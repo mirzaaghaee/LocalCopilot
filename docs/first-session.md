@@ -1,12 +1,10 @@
-# First Codex session
+# First GPU session — LAB-01 and LAB-02
 
-The RTX 3090 is dedicated. Build the IntelliJ plugin from scratch in M4. Keep this session focused on host readiness.
+Start only with authorized access to the Linux GPU machine. Use this handover for Codex.
 
-Open the repository root and use this prompt when ready to start the lab.
+> Run one synthetic Java request locally and then from the authorized developer workstation. Use Qwen3-Coder-30B-A3B-Instruct Q4 GGUF with llama.cpp provisionally. Keep the service private. Stop after the API smoke tests and report evidence and the next plugin task.
 
-> Read AGENTS.md and docs/current-status.md. Work on LAB-01 only. Check the branch and existing edits. Prepare a sanitized host and artifact compatibility matrix. Distinguish reported, observed and unknown values. Record blockers and update status and next actions. Show the evidence and stop before downloading weights or changing the host.
-
-On an authorized Linux GPU host, these read-only checks can establish the baseline.
+## Host checks
 
 ```sh
 grep '^PRETTY_NAME=' /etc/os-release
@@ -18,4 +16,9 @@ free -h
 
 Record only relevant values. The driver CUDA capability and installed toolkit version are separate fields. Mark a missing toolkit as unknown pending verification. Never paste full host logs.
 
-End the session with the task ID, changed files, checks and results, open decisions and next gate. If the machine is unavailable, leave LAB-01 open.
+## Run and verify
+
+1. Check free disk and VRAM, driver compatibility and artifact license. Pin the runtime build, model revision and exact quantization. Download from an approved source, verify the checksum and keep weights outside Git.
+2. Install the compatible llama.cpp build. Bind the server to GPU-host loopback with one active request and 4096 total tokens. Check GPU offload and local streaming before connecting the workstation.
+3. Use an authenticated SSH tunnel with both ends on loopback, or an authenticated encrypted private network restricted to that workstation. Verify the listener and denial outside the approved path. Run the [smoke tests](ai-lab-evaluation.md).
+4. Report sanitized versions, reproducible settings, timings, failures and any unverified checks. Stop the test service and tunnel when idle. Continue with IDE-01 after both gates pass.

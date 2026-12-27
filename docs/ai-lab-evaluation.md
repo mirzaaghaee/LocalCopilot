@@ -1,6 +1,14 @@
 # AI lab protocol
 
-## Candidate matrix
+## Stage 1 smoke tests
+
+Use one active request with llama.cpp and the starting model below. Stream a synthetic Java explanation locally and repeat from the authorized workstation. For example, ask what Optional.of("ready").orElse("fallback") returns and why. Expect "ready" because the value is present. Ask for a JUnit assertion and check its expected value.
+
+Record cold and warm time to first token, completion time, tokens/s when available and peak VRAM. Verify cancellation releases the slot, retry succeeds and the API is unreachable outside the approved path. Stop on exposure or memory failure. Reuse the sample for the IntelliJ demo.
+
+## Stage 3 comparison matrix
+
+The following full suite is deferred until after the plugin demo.
 
 Target Linux on a dedicated RTX 3090 with 24 GB VRAM and 128 GB system RAM. Verify free memory before each benchmark.
 

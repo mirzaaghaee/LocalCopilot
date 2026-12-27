@@ -1,6 +1,8 @@
 # LocalCopilot
 
-A planned self-hosted Java and Spring assistant with a new IntelliJ IDEA plugin built from scratch. Select code, ask for a change, inspect the proposed diff, then decide whether to apply it. Inference and retrieval stay inside the authorized environment.
+LocalCopilot is a self-hosted Java and Spring coding assistant experiment. First run Qwen3-Coder locally with llama.cpp on a dedicated Linux GPU. Then select synthetic Java in a new IntelliJ IDEA plugin and watch the explanation stream back over a restricted API.
+
+Start with one developer. Add reviewed changes, retrieval, monitoring and an authenticated gateway after the demo. Only invite testers once the [pilot gates](docs/backlog.md) pass.
 
 **Planning stage.** The target GPU is a dedicated RTX 3090. No executable release, GPU measurements or deployment yet. Start with the [first session](docs/first-session.md), [current status](docs/current-status.md) and [next actions](docs/next-actions.md).
 
